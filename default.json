@@ -97,6 +97,11 @@
       "matchCurrentVersion": "!/^0/"
     },
     {
+      "matchPackageNames": ["pullfrog/pullfrog"],
+      "matchUpdateTypes": ["patch"],
+      "enabled": false
+    },
+    {
       "matchManagers": ["gomod"],
       "groupName": "Go modules"
     },
