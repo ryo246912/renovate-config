@@ -1,0 +1,64 @@
+[tools]
+"aqua:evilmartians/lefthook"   = "2.3.3"
+"aqua:oxc-project/oxc/oxfmt"   = "0.83.0"
+"aqua:secretlint/secretlint"   = "15.2.0"
+"aqua:suzuki-shunsuke/ghalint" = "1.6.0"
+"aqua:tamasfe/taplo"           = "0.10.0"
+"aqua:zizmorcore/zizmor"       = "1.33.1"
+"core:node"                    = "24.23.0"
+"npm:renovate"                 = "45.56.4"
+
+[hooks]
+postinstall = """
+command -v lefthook >/dev/null 2>&1 || exit 0
+lefthook install
+"""
+
+[[watch_files]]
+patterns = ["lefthook.yml"]
+run      = "lefthook install"
+
+[tasks.lint]
+depends     = ["lint:renovate", "lint:toml", "lint:yaml", "lint:json", "lint:md", "lint:ghalint", "lint:zizmor", "lint:secret"]
+description = "Run all linters"
+
+[tasks."lint:renovate"]
+description = "Validate the shared Renovate preset"
+run         = "renovate-config-validator --strict --no-global default.json .github/renovate.json"
+
+[tasks."lint:toml"]
+run = "taplo format --check"
+
+[tasks."lint:yaml"]
+run = "oxfmt --disable-nested-config --check '**/*.{yaml,yml}'"
+
+[tasks."lint:json"]
+run = "oxfmt --disable-nested-config --check '**/*.{json,jsonc}'"
+
+[tasks."lint:md"]
+run = "oxfmt --disable-nested-config --check '**/*.md'"
+
+[tasks."lint:ghalint"]
+run = "ghalint run"
+
+[tasks."lint:zizmor"]
+run = "zizmor --config zizmor.yml --pedantic --min-severity=low .github/workflows"
+
+[tasks."lint:secret"]
+run = "secretlint '**/*'"
+
+[tasks.fix]
+depends     = ["fix:toml", "fix:yaml", "fix:json", "fix:md"]
+description = "Run all formatters"
+
+[tasks."fix:toml"]
+run = "taplo format"
+
+[tasks."fix:yaml"]
+run = "oxfmt --disable-nested-config '**/*.{yaml,yml}'"
+
+[tasks."fix:json"]
+run = "oxfmt --disable-nested-config '**/*.{json,jsonc}'"
+
+[tasks."fix:md"]
+run = "oxfmt --disable-nested-config '**/*.md'"

@@ -8,6 +8,6 @@ Add the following to your `renovate.json` file:
 
 ```jsonc
 {
-  "extends": ["github>ryo246912/renovate-config"]
+  "extends": ["github>ryo246912/renovate-config"],
 }
 ```
