@@ -42,6 +42,18 @@
       ],
       "groupName": "cicd-sensor",
       "separateMajorMinor": false
+    },
+    {
+      "description": "複数リポジトリで使い、patch 更新が頻繁に出るツールは minor 以上だけ PR にする",
+      "matchPackageNames": [
+        "aqua:secretlint/secretlint",
+        "secretlint/secretlint",
+        "aqua:evilmartians/lefthook",
+        "evilmartians/lefthook"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "matchJsonata": ["$not(isVulnerabilityAlert)"],
+      "enabled": false
     }
   ]
 }
