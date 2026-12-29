@@ -106,6 +106,16 @@
       "groupName": "Go modules"
     },
     {
+      "description": "cicd-sensor の CLI（mise）と GitHub Action の更新を同じ PR にまとめる",
+      "matchPackageNames": [
+        "github:cicd-sensor/cicd-sensor",
+        "cicd-sensor/cicd-sensor",
+        "cicd-sensor/cicd-sensor-action"
+      ],
+      "groupName": "cicd-sensor",
+      "separateMajorMinor": false
+    },
+    {
       "matchDepNames": ["ubi:jonas/tig"],
       "versionCompatibility": "^(?<compatibility>tig-)(?<version>.*)$"
     },
