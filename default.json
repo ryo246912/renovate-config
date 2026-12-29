@@ -4,7 +4,9 @@
   "labels": ["renovate"],
   "prHourlyLimit": 2,
   "prConcurrentLimit": 0,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "timezone": "Asia/Tokyo",
   "rebaseWhen": "conflicted",
   "assignAutomerge": true,
