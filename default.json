@@ -101,6 +101,20 @@
       "groupName": "Go modules"
     },
     {
+      "description": "複数リポジトリで使い、patch 更新が頻繁に出るツールは minor 以上だけ PR にする",
+      "matchPackageNames": [
+        "github:dyoshikawa/rulesync",
+        "dyoshikawa/rulesync",
+        "aqua:secretlint/secretlint",
+        "secretlint/secretlint",
+        "aqua:evilmartians/lefthook",
+        "evilmartians/lefthook",
+        "jdx/mise-action"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "enabled": false
+    },
+    {
       "matchDepNames": ["ubi:jonas/tig"],
       "versionCompatibility": "^(?<compatibility>tig-)(?<version>.*)$"
     },
