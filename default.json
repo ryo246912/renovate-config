@@ -107,7 +107,8 @@
         "cicd-sensor/cicd-sensor",
         "cicd-sensor/cicd-sensor-action"
       ],
-      "groupName": "cicd-sensor"
+      "groupName": "cicd-sensor",
+      "separateMajorMinor": false
     },
     {
       "matchDepNames": ["ubi:jonas/tig"],
