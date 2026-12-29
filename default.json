@@ -13,12 +13,6 @@
   "vulnerabilityAlerts": {
     "labels": ["security", "renovate"]
   },
-  "mise": {
-    "managerFilePatterns": ["dot_config/mise/**/*.toml"]
-  },
-  "devcontainer": {
-    "managerFilePatterns": ["dot_config/devcontainer/**/devcontainer.json"]
-  },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
