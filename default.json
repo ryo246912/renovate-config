@@ -97,8 +97,23 @@
       "matchCurrentVersion": "!/^0/"
     },
     {
+      "matchPackageNames": ["pullfrog/pullfrog"],
+      "matchUpdateTypes": ["patch"],
+      "enabled": false
+    },
+    {
       "matchManagers": ["gomod"],
       "groupName": "Go modules"
+    },
+    {
+      "description": "cicd-sensor の CLI（mise）と GitHub Action の更新を同じ PR にまとめる",
+      "matchPackageNames": [
+        "github:cicd-sensor/cicd-sensor",
+        "cicd-sensor/cicd-sensor",
+        "cicd-sensor/cicd-sensor-action"
+      ],
+      "groupName": "cicd-sensor",
+      "separateMajorMinor": false
     },
     {
       "description": "複数リポジトリで使い、patch 更新が頻繁に出るツールは minor 以上だけ PR にする",
