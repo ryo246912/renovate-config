@@ -124,6 +124,7 @@
         "evilmartians/lefthook"
       ],
       "matchUpdateTypes": ["patch"],
+      "matchJsonata": ["$not(isVulnerabilityAlert)"],
       "enabled": false
     },
     {
