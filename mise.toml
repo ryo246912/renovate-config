@@ -6,9 +6,7 @@
 "aqua:tamasfe/taplo"           = "0.10.0"
 "aqua:zizmorcore/zizmor"       = "1.33.1"
 "core:node"                    = "24.23.0"
-# trust_policy_excludes: @yarnpkg/libzip@3.2.2 は provenance 付きでない手動公開のため、aube の trustPolicy=no-downgrade で拒否される。
-# renovate の更新で provenance 付きのバージョンに上がったら除外を外すこと。
-"npm:renovate" = { version = "45.6.4", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
+"npm:renovate"                 = "45.56.4"
 
 [hooks]
 postinstall = """
@@ -26,7 +24,7 @@ description = "Run all linters"
 
 [tasks."lint:renovate"]
 description = "Validate the shared Renovate preset"
-run         = "renovate-config-validator --strict default.json .github/renovate.json"
+run         = "renovate-config-validator --strict --no-global default.json .github/renovate.json"
 
 [tasks."lint:toml"]
 run = "taplo format --check"
