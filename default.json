@@ -13,84 +13,6 @@
   "vulnerabilityAlerts": {
     "labels": ["security", "renovate"]
   },
-  "customDatasources": {
-    "brew-formula": {
-      "defaultRegistryUrlTemplate": "https://formulae.brew.sh/api/formula/{{{packageName}}}.json",
-      "transformTemplates": [
-        "{ \"releases\": [ { \"version\": versions.stable, \"isDeprecated\": deprecated, \"digest\": urls.stable.checksum } ], \"homepage\": homepage, \"sourceUrl\": (urls.head.url ? urls.head.url : homepage), \"changelogUrl\": ($contains($string(urls.head.url ? urls.head.url : homepage), 'github.com') ? $join([$replace((urls.head.url ? urls.head.url : homepage), /\\.git$/, ''), '/releases'], '') : '') }"
-      ],
-      "format": "json"
-    },
-    "brew-cask": {
-      "defaultRegistryUrlTemplate": "https://formulae.brew.sh/api/cask/{{{packageName}}}.json",
-      "transformTemplates": [
-        "{ \"releases\": [ { \"version\": version, \"isDeprecated\": deprecated, \"digest\": sha256 } ], \"homepage\": homepage, \"sourceUrl\": homepage, \"changelogUrl\": ($contains($string(homepage), 'github.com') ? $join([$replace((homepage), /\\.git$/, ''), '/releases'], '') : '') }"
-      ],
-      "format": "json"
-    }
-  },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["**/fly.toml"],
-      "matchStrings": [
-        "image\\s*=\\s*\"(?<depName>[^\":]+(?::\\d+)?(?:/[^\":]+)*):(?<currentValue>v?[^\"/:]+)\""
-      ],
-      "datasourceTemplate": "docker"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["**/brew.json"],
-      "matchStrings": ["\"(?<depName>[^\"]+)\": \"(?<currentValue>[^\"]+)\""],
-      "datasourceTemplate": "custom.brew-formula"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["**/brew_cask.json"],
-      "matchStrings": ["\"(?<depName>[^\"]+)\": \"(?<currentValue>[^\"]+)\""],
-      "datasourceTemplate": "custom.brew-cask"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["dot_config/mise/**/*.toml"],
-      "matchStrings": [
-        "npm:@devcontainers/cli\\s*=\\s*\"(?<currentValue>.*?)\""
-      ],
-      "depNameTemplate": "devcontainers/cli",
-      "datasourceTemplate": "github-tags"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["dot_config/mise/**/*.toml"],
-      "matchStrings": [
-        "\"go:github\\.com/atotto/clipboard/cmd/(?:gocopy|gopaste)\"\\s*=\\s*\"(?<currentValue>.*?)\""
-      ],
-      "packageNameTemplate": "github.com/atotto/clipboard",
-      "datasourceTemplate": "go"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["dot_config/mise/**/*.toml"],
-      "matchStrings": ["pipx:awslogs\\s*=\\s*\"(?<currentValue>.*?)\""],
-      "depNameTemplate": "awslogs",
-      "datasourceTemplate": "pypi"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["dot_config/sheldon/**/*.toml"],
-      "matchStrings": [
-        "\\[plugins\\.(?<depName>[^\\]]+)\\]\\s+github\\s*=\\s*\"(?<packageName>[^\"]+)\"\\s+tag\\s*=\\s*\"(?<currentValue>[^\"]+)\""
-      ],
-      "datasourceTemplate": "github-releases",
-      "versioningTemplate": "semver"
-    }
-  ],
-  "mise": {
-    "managerFilePatterns": ["dot_config/mise/**/*.toml"]
-  },
-  "devcontainer": {
-    "managerFilePatterns": ["dot_config/devcontainer/**/devcontainer.json"]
-  },
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
@@ -126,14 +48,6 @@
       "matchUpdateTypes": ["patch"],
       "matchJsonata": ["$not(isVulnerabilityAlert)"],
       "enabled": false
-    },
-    {
-      "matchDepNames": ["ubi:jonas/tig"],
-      "versionCompatibility": "^(?<compatibility>tig-)(?<version>.*)$"
-    },
-    {
-      "matchDepNames": ["ubi:bitwarden/clients"],
-      "versionCompatibility": "^(?<compatibility>cli-v)(?<version>.*)$"
     }
   ]
 }
