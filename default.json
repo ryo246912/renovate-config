@@ -10,6 +10,7 @@
   "assignAutomerge": true,
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
+  "separateMajorMinor": false,
   "vulnerabilityAlerts": {
     "labels": ["security", "renovate"]
   },
