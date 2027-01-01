@@ -6,7 +6,9 @@
 "aqua:tamasfe/taplo"           = "0.10.0"
 "aqua:zizmorcore/zizmor"       = "1.33.1"
 "core:node"                    = "24.23.0"
-"npm:renovate"                 = "45.56.4"
+# libzip 3.2.2: npm tarball integrity と Yarn の公式タグ/ソース差分を確認済み。
+# provenance がないこの版だけを許可し、他の版・依存の trust policy は維持する。
+"npm:renovate" = { version = "45.56.4", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 
 [hooks]
 postinstall = """
