@@ -25,4 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@v5.7.0
-      - run: mise run lint:renovate
+      - name: Validate Renovate presets
+        if: ${{ ! endsWith(github.actor, '[bot]') }}
+        run: mise run lint:renovate
+      # 共通 lint v1.1.0 は bot をスキップするため、従来の全 lint を補完する。
+      - name: Validate presets and run all linters for bots
+        if: endsWith(github.actor, '[bot]')
+        run: mise run lint
+        env:
+          GH_TOKEN: ${{ github.token }}
